@@ -1,0 +1,10 @@
+{
+  "name": "Rudra AI Studio",
+  "short_name": "Rudra AI",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#101522",
+  "description": "YouTube creator workspace for RudraVerse and Seconban",
+  "icons": []
+}
