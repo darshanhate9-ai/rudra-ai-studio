@@ -125,10 +125,6 @@ function createSEO() {
 
   const isRudra = channel === 'RudraVerse';
 
-  const channelTag = isRudra
-    ? 'RudraVerse'
-    : 'Seconban';
-
   const title = isRudra
     ? `${song} ❤️ | Heart Touching ${keyword} | Har Har Mahadev 🔱`
     : `${song} 🔱 | ${keyword} | Bholenath Song | Shiv Bhakti ❤️`;
@@ -175,59 +171,35 @@ Comment में बताएं आपको यह गाना कैसा 
 
   const tags = isRudra
     ? [
-        song,
-        keyword,
-        'Heart Touching Mahadev Song',
-        'Emotional Shiv Song',
-        'Original Mahadev Song',
-        'Lord Shiva Song',
-        'Mahadev Bhakti Song',
-        'Har Har Mahadev',
-        'Shiv Bhakti Song',
-        'Hindi Devotional Song',
-        'RudraVerse'
+        song, keyword, 'Heart Touching Mahadev Song',
+        'Emotional Shiv Song', 'Original Mahadev Song',
+        'Lord Shiva Song', 'Mahadev Bhakti Song',
+        'Har Har Mahadev', 'Shiv Bhakti Song',
+        'Hindi Devotional Song', 'RudraVerse'
       ].join(', ')
     : [
-        song,
-        keyword,
-        'Bholenath Song',
-        'Hindi Shiv Song',
-        'Mahakal Song',
-        'New Mahadev Song',
-        'Bholenath Bhakti',
-        'Shiv Bhakti Song',
-        'Lord Shiva Song',
-        'Hindi Devotional Song',
-        'Seconban'
+        song, keyword, 'Bholenath Song', 'Hindi Shiv Song',
+        'Mahakal Song', 'New Mahadev Song',
+        'Bholenath Bhakti', 'Shiv Bhakti Song',
+        'Lord Shiva Song', 'Hindi Devotional Song', 'Seconban'
       ].join(', ');
 
-  latest = {
-    channel,
-    title,
-    description,
-    hashtags,
-    tags
-  };
+  latest = { channel, title, description, hashtags, tags };
 
   const result = document.getElementById('seoResult');
   result.replaceChildren();
   result.hidden = false;
 
-  const sections = [
+  [
     ['Title', title],
     ['Description', description],
     ['Hashtags', hashtags],
     ['Tags', tags]
-  ];
-
-  sections.forEach(([heading, value]) => {
+  ].forEach(([heading, value]) => {
     const section = document.createElement('section');
-
     section.appendChild(makeElement('h3', heading));
     section.appendChild(makeElement('p', value));
-
     addCopyButton(section, value);
-
     result.appendChild(section);
   });
 
@@ -285,19 +257,87 @@ Video Plan:
 7. अंत में छोटा devotional CTA।`;
 
   const result = document.getElementById('planResult');
-
   result.hidden = false;
   result.textContent = plan;
 
   document.getElementById('planApproval').hidden = false;
-
   latest.plan = plan;
 };
 
 document.getElementById('planApproval').onclick = () => {
   if (!latest.plan) return;
-
   addApproval('Review video plan', latest.plan);
+};
+
+// THUMBNAIL STUDIO
+
+document.getElementById('thumbBtn').onclick = () => {
+  const channel = document.getElementById('thumbChannel').value;
+  const song = document.getElementById('thumbSong').value.trim();
+  const thumbText = document.getElementById('thumbText').value.trim();
+  const style = document.getElementById('thumbStyle').value;
+
+  if (!song) {
+    alert('Song name likho.');
+    return;
+  }
+
+  const branding = channel === 'RudraVerse'
+    ? 'Add a small elegant RudraVerse wordmark in the top-left corner with a subtle trident symbol.'
+    : 'Add a small elegant Seconban wordmark. Do not include RudraVerse branding or logo.';
+
+  const prompt =
+`Create an ultra-premium YouTube devotional music thumbnail.
+
+FORMAT:
+16:9 landscape, exact 1280x720 pixels, high detail, cinematic quality.
+
+SONG:
+${song}
+
+THUMBNAIL TEXT:
+"${thumbText || song}"
+
+VISUAL STYLE:
+${style}
+
+MAIN VISUAL:
+Lord Shiva (Mahadev) shown majestically on the RIGHT side, divine calm expression, detailed face, blue-toned spiritual aura, flowing hair, crescent moon, subtle glowing third eye, Himalayan mountains and dramatic clouds in the background.
+
+DESIGN:
+Keep the LEFT side clean and dark enough for large readable Hindi title text.
+Use premium golden and white typography, strong contrast, beautiful cinematic lighting, devotional atmosphere.
+Add subtle temple bells, trishul and divine light where suitable.
+Keep the composition uncluttered and mobile-friendly.
+
+CHANNEL BRANDING:
+${branding}
+
+IMPORTANT:
+Correct Hindi spelling. No extra text, no watermark, no border, no collage, no distorted face.
+Make it look like a professional high-CTR YouTube music thumbnail.`;
+
+  latest.thumbnail = prompt;
+  latest.thumbChannel = channel;
+
+  const result = document.getElementById('thumbResult');
+  result.replaceChildren();
+  result.hidden = false;
+
+  result.appendChild(makeElement('h3', 'Your Thumbnail Prompt'));
+  result.appendChild(makeElement('p', prompt));
+  addCopyButton(result, prompt);
+
+  document.getElementById('thumbApproval').hidden = false;
+};
+
+document.getElementById('thumbApproval').onclick = () => {
+  if (!latest.thumbnail) return;
+
+  addApproval(
+    'Review thumbnail prompt - ' + latest.thumbChannel,
+    latest.thumbnail
+  );
 };
 
 // SERVICE WORKER
@@ -311,4 +351,5 @@ if ('serviceWorker' in navigator) {
 }
 
 renderQueue();
+    
   
