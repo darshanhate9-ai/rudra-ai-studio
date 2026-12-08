@@ -136,7 +136,7 @@ function createSEO() {
   const description = isRudra
     ? `${song} ❤️🔱
 
-एक भावपूर्ण Original ${kind}, जो भगवान शिव के प्रति प्रेम, विश्वास और समर्पण को समर्पित है।
+एक भावपूर्ण ${kind}, जो भगवान शिव के प्रति प्रेम, विश्वास और समर्पण को समर्पित है।
 
 अगर आपको Heart Touching Mahadev Songs और Shiv Bhakti Songs पसंद हैं, तो इस गाने को अंत तक सुनें।
 
