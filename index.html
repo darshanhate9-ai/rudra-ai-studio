@@ -1,47 +1,172 @@
+
 <!doctype html>
 <html lang="hi">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101522"><meta name="description" content="Rudra AI Studio - YouTube creator workspace">
-<link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101522">
+<meta name="description" content="Rudra AI Studio - YouTube creator workspace">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
 <title>Rudra AI Studio</title>
 </head>
 <body>
-<header><div class="mark">🔱</div><div><h1>Rudra AI Studio</h1><p>YouTube Creator Workspace</p></div><span class="pill">FREE-FIRST</span></header>
+
+<header>
+  <div class="mark">🔱</div>
+  <div>
+    <h1>Rudra AI Studio</h1>
+    <p>YouTube Creator Workspace</p>
+  </div>
+  <span class="pill">FREE-FIRST</span>
+</header>
+
 <main>
-<section class="hero"><h2>Har Har Mahadev 🙏</h2><p>RudraVerse और Seconban के लिए आपका creator dashboard.</p><div class="notice">Approval mode ON · आपकी अनुमति के बिना कोई action नहीं होगा।</div></section>
-<nav class="tabs"><button class="tab active" data-tab="home">Dashboard</button><button class="tab" data-tab="seo">SEO Studio</button><button class="tab" data-tab="planner">Video Planner</button><button class="tab" data-tab="approval">Approvals</button></nav>
+
+<section class="hero">
+  <h2>Har Har Mahadev 🙏</h2>
+  <p>RudraVerse और Seconban के लिए आपका creator dashboard.</p>
+  <div class="notice">Approval mode ON · आपकी अनुमति के बिना कोई action नहीं होगा।</div>
+</section>
+
+<nav class="tabs">
+  <button class="tab active" data-tab="home">Dashboard</button>
+  <button class="tab" data-tab="seo">SEO Studio</button>
+  <button class="tab" data-tab="planner">Video Planner</button>
+  <button class="tab" data-tab="thumbnail">Thumbnail Studio</button>
+  <button class="tab" data-tab="approval">Approvals</button>
+</nav>
+
 <section id="home" class="panel active">
-<h2>आपके चैनल</h2><div class="channels">
-<article><small>CHANNEL 01</small><h3>RudraVerse 🔱</h3><p>@RudraVerseBhajan</p><span class="status">Manual connection</span></article>
-<article><small>CHANNEL 02</small><h3>Seconban</h3><p>@Seconban</p><span class="status">vidIQ connected (as previously reported)</span></article>
-</div>
-<h2>Quick actions</h2><div class="actions"><button data-go="seo">Create SEO draft</button><button data-go="planner">Plan a long video</button><button data-go="approval">Review pending actions</button></div>
-<p class="muted">यह शुरुआती PWA prototype है। अभी YouTube account में बदलाव या auto-publishing नहीं करता।</p>
+  <h2>आपके चैनल</h2>
+  <div class="channels">
+    <article>
+      <small>CHANNEL 01</small>
+      <h3>RudraVerse 🔱</h3>
+      <p>@RudraVerseBhajan</p>
+      <span class="status">Manual connection</span>
+    </article>
+    <article>
+      <small>CHANNEL 02</small>
+      <h3>Seconban</h3>
+      <p>@Seconban</p>
+      <span class="status">vidIQ connected (as previously reported)</span>
+    </article>
+  </div>
+
+  <h2>Quick actions</h2>
+  <div class="actions">
+    <button data-go="seo">Create SEO draft</button>
+    <button data-go="planner">Plan a long video</button>
+    <button data-go="thumbnail">Create thumbnail prompt</button>
+    <button data-go="approval">Review pending actions</button>
+  </div>
+
+  <p class="muted">यह शुरुआती PWA prototype है। अभी YouTube account में बदलाव या auto-publishing नहीं करता।</p>
 </section>
+
 <section id="seo" class="panel">
-<h2>YouTube SEO Studio</h2>
-<label>Channel<select id="channel"><option>RudraVerse</option><option>Seconban</option></select></label>
-<label>Song / Video name<input id="song" value="Bhole Ka Deewana"></label>
-<label>Main keyword<input id="keyword" value="Mahadev Song"></label>
-<label>Video type<select id="kind"><option>Original Mahadev Song</option><option>Shiv Bhakti Song</option><option>Mahadev Bhajan</option></select></label>
-<button id="draftBtn" class="primary">Create SEO draft</button>
-<div id="seoResult" class="result" hidden></div>
-<button id="requestApproval" class="secondary" hidden>Send draft to Approval Queue</button>
+  <h2>YouTube SEO Studio</h2>
+
+  <label>Channel
+    <select id="channel">
+      <option>RudraVerse</option>
+      <option>Seconban</option>
+    </select>
+  </label>
+
+  <label>Song / Video name
+    <input id="song" value="Bhole Ka Deewana">
+  </label>
+
+  <label>Main keyword
+    <input id="keyword" value="Mahadev Song">
+  </label>
+
+  <label>Video type
+    <select id="kind">
+      <option>Original Mahadev Song</option>
+      <option>Shiv Bhakti Song</option>
+      <option>Mahadev Bhajan</option>
+    </select>
+  </label>
+
+  <button id="draftBtn" class="primary">Create SEO draft</button>
+  <div id="seoResult" class="result" hidden></div>
+  <button id="requestApproval" class="secondary" hidden>Send draft to Approval Queue</button>
 </section>
+
 <section id="planner" class="panel">
-<h2>Long Video Planner</h2>
-<label>Video concept<input id="concept" placeholder="जैसे: तू ही मेरा सहारा भोलेनाथ"></label>
-<label>Target duration<select id="duration"><option>5–6 minutes</option><option>8–10 minutes</option><option>10–12 minutes</option></select></label>
-<label>Visual style<select id="visual"><option>16:9 cinematic devotional</option><option>Single-image music video</option><option>Photo sequence with slow zoom</option></select></label>
-<button id="planBtn" class="primary">Create plan</button>
-<div id="planResult" class="result" hidden></div>
-<button id="planApproval" class="secondary" hidden>Send plan to Approval Queue</button>
+  <h2>Long Video Planner</h2>
+
+  <label>Video concept
+    <input id="concept" placeholder="जैसे: तू ही मेरा सहारा भोलेनाथ">
+  </label>
+
+  <label>Target duration
+    <select id="duration">
+      <option>5–6 minutes</option>
+      <option>8–10 minutes</option>
+      <option>10–12 minutes</option>
+    </select>
+  </label>
+
+  <label>Visual style
+    <select id="visual">
+      <option>16:9 cinematic devotional</option>
+      <option>Single-image music video</option>
+      <option>Photo sequence with slow zoom</option>
+    </select>
+  </label>
+
+  <button id="planBtn" class="primary">Create plan</button>
+  <div id="planResult" class="result" hidden></div>
+  <button id="planApproval" class="secondary" hidden>Send plan to Approval Queue</button>
 </section>
+
+<section id="thumbnail" class="panel">
+  <h2>Thumbnail Studio</h2>
+
+  <label>Channel
+    <select id="thumbChannel">
+      <option>RudraVerse</option>
+      <option>Seconban</option>
+    </select>
+  </label>
+
+  <label>Song name
+    <input id="thumbSong" placeholder="जैसे: Bhole Ka Deewana">
+  </label>
+
+  <label>Thumbnail text
+    <input id="thumbText" placeholder="जैसे: भोले का दीवाना">
+  </label>
+
+  <label>Visual style
+    <select id="thumbStyle">
+      <option>Cinematic Mahadev</option>
+      <option>Divine Shiva in Himalayas</option>
+      <option>Shiva temple and glowing trishul</option>
+    </select>
+  </label>
+
+  <button id="thumbBtn" class="primary">Create Thumbnail Prompt</button>
+  <div id="thumbResult" class="result" hidden></div>
+  <button id="thumbApproval" class="secondary" hidden>Send to Approval Queue</button>
+</section>
+
 <section id="approval" class="panel">
-<h2>Approval Queue</h2><p class="muted">किसी भी external action से पहले यहाँ आपकी मंजूरी जरूरी होगी।</p><div id="queue"><p>No pending actions.</p></div>
+  <h2>Approval Queue</h2>
+  <p class="muted">किसी भी external action से पहले यहाँ आपकी मंजूरी जरूरी होगी।</p>
+  <div id="queue">
+    <p>No pending actions.</p>
+  </div>
 </section>
+
 </main>
-<footer>Rudra AI Studio · Prototype v0.1 · Made for Android</footer>
+
+<footer>Rudra AI Studio · Prototype v0.2 · Made for Android</footer>
+
 <script src="app.js"></script>
-</body></html>
+</body>
+</html>
